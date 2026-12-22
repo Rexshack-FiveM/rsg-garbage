@@ -164,7 +164,9 @@ local function leave(src, reason, silent)
             end
             checkDone(crew)
         end
-        send(crew)
+        local waiting = r.stage ~= 'sort' -- everybody else is done sorting: no need to wait for the time to run out
+        for _, s in pairs(r.sort) do if not s.score then waiting = true end end
+        if waiting then send(crew) else settleRound(crew) end
     end
     refresh(crew)
 end

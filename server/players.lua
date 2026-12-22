@@ -3,8 +3,6 @@ local core = exports['rsg-core']
 local G = Garbage
 local records, loading, saving = {}, {}, {} -- by server id, by server id, by citizenid
 local STATS = { 'rounds', 'crew', 'loads', 'containers', 'cleaned', 'finds', 'rare', 'sold', 'sorted', 'perfect' }
-local rareItem = {}
-for _, f in ipairs(Config.Finds) do if f.rare then rareItem[f.item] = true end end
 
 function G.fail(err) return { ok = false, err = err } end
 function G.notify(src, key, kind, icon, ...) core:Notify(src, { description = L(key, ...), type = kind or 'info', icon = icon or 'briefcase' }) end
@@ -149,7 +147,6 @@ function G.claim(src, id)
     end
 end
 
-function G.isRare(item) return rareItem[item] == true end
 
 ---------------------------------------------------------------- leaderboards
 local boards = {} -- [period .. by] = { at, rows }: one query for everybody, kept for a while
