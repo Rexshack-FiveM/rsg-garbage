@@ -694,6 +694,7 @@ AddEventHandler('rsg-core:server:jobChanged', function(src, job)
 end)
 
 local function gone(src)
+    if crewOf[src] then TriggerClientEvent('rsg-garbage:client:round', src, false) end -- also at the character screen, where the player stays connected
     leave(src, nil, true)
     G.forget(src)
     busy[src], startedAt[src], recent[src], trail[src] = nil, nil, nil, nil
