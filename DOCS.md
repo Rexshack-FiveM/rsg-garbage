@@ -98,5 +98,9 @@ Position, job, crew and stage are checked on the server for every step. The clie
 Uses the shared webhook system of rsg-core, channel `garbage`. Set `set rsg_webhook_garbage "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Events: `hire`, `round`, `achievement`, `prize`, `sale`, `setting` (`Config.LogHire`, `LogRound`, `LogClaims`, `LogClaims`, `LogSales`, `LogAdmin`). Use `/webhooktest garbage` to check it.
 
+## 1.0.2: fixes
+
+- Unused code removed.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

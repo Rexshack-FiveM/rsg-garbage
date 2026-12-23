@@ -76,7 +76,7 @@ end
 -- The route line goes to the nearest container, or back to the depot.
 local function drawRoute(pos)
     local best, gap
-    for key, b in pairs(blips) do
+    for _, b in pairs(blips) do
         local at = GetBlipCoords(b)
         local d = #(vector2(pos.x, pos.y) - vector2(at.x, at.y)) - (b == routeTo and 60.0 or 0.0) -- stays where it is unless another is clearly nearer
         if not gap or d < gap then best, gap = b, d end

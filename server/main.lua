@@ -476,12 +476,6 @@ Callback.register('throw', function(src, id)
     return { ok = true }
 end)
 
-Callback.register('drop', function(src)
-    local crew = crewOf[src]
-    if crew and putBack(crew, src) then send(crew) end
-    return { ok = true }
-end)
-
 ---------------------------------------------------------------- cleaning
 Callback.register('cleanStart', function(src, id, i)
     local crew, r, pos, veh = roundOf(src, id)

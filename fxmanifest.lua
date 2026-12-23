@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-garbage'
 author 'RexShack'
-version '1.0.1'
+version '1.0.2'
 repository 'https://github.com/Rexshack-FiveM/rsg-garbage'
 description 'RSG garbage collection job for FiveM for GTA V Enhanced: crews of up to four, routes that unlock by level, dirty bins, sorting, finds, achievements and leaderboards'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/locations.lua' }

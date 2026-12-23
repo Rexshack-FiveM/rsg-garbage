@@ -31,6 +31,10 @@ Logged: new collectors (`Config.LogHire`), every paid round (`Config.LogRound`),
 ## Reputation
 Every finished round gives 3 points, and 1 extra when at least 90% was sorted right. This is honest work, so it raises the Citizen reputation when rsg-reputation is running. Change it with `Config.Reputation`.
 
+## 1.0.2: fixes
+
+- Unused code removed.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
