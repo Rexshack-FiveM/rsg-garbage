@@ -102,5 +102,8 @@ Events: `hire`, `round`, `achievement`, `prize`, `sale`, `setting` (`Config.LogH
 
 - Unused code removed.
 
+## 1.1.0: job centre
+With rsg-jobcentre running, signing up sends an application, and finished work counts for the weekly job report. Without it everything works as before. Requires rsg-core 2.16.0.
+
 ## Support
 https://buymeacoffee.com/rexshack · https://rexshack.tebex.store

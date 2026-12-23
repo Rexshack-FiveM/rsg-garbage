@@ -41,6 +41,7 @@ end
 
 -- Honest work: in its own thread, so the job never waits for rsg-reputation.
 local function addReputation(src, points)
+    Employment.Work(src, Config.Job, points) -- counts for the weekly job report of rsg-jobcentre
     local track = Config.Reputation and Config.Reputation.track
     if not track or (points or 0) <= 0 or GetResourceState('rsg-reputation') ~= 'started' then return end
     CreateThread(function()
@@ -223,6 +224,7 @@ action('board', function(src, data) return G.board(src, data.period, data.by) en
 action('hire', function(src)
     if not G.on('hiring') then return fail('err_closed') end
     if core:HasJob(src, Config.Job) then return fail('err_switch') end
+    if Employment.Apply(src, Config.Job) then return G.view(src) end -- rsg-jobcentre decides who gets the job
     if core:JobLimitReached(src, Config.Job) then return fail('err_limit') end
     if not core:SetJob(src, Config.Job, Config.Grade) then return fail('err_generic') end
     if Config.LogHire then core:Log('garbage', 'hire', { src = src, title = 'Hired as a garbage collector', level = 'info' }) end
@@ -600,7 +602,7 @@ settleRound = function(crew)
         if pay > 0 and paid == 0 then notify(m, 'err_generic', 'error')
         else notify(m, 'paid', 'success', 'money', paid, math.floor(quality * 100 + 0.5)) end
         G.gain(m, { rounds = 1, crew = r.size > 1 and 1 or 0 }, route.xp, paid)
-        if rep then addReputation(m, rep.round + (quality >= 0.9 and rep.sorted or 0)) end
+        addReputation(m, rep and rep.round + (quality >= 0.9 and rep.sorted or 0) or 1)
         if Config.LogRound then
             core:Log('garbage', 'round', { src = m, title = 'Garbage round finished', level = 'success', fields = {
                 { name = 'Route', value = r.route }, { name = 'Containers', value = tostring(r.done) }, { name = 'Crew', value = tostring(r.size) },
